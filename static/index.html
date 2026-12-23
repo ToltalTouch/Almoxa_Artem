@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="/static/img/favicon.png" />
+  <title>Artemísia Papelaria Alternativa — Almoxarifado</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Biblioteca de ícones SVG duotone (contorno rosa choque + interior rosa fraco) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+    <defs>
+      <symbol id="icon-box" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M4 6.5L12 3l8 3.5v11L12 21l-8-3.5v-11z"/>
+        <path class="ic-stroke" d="M4 6.5L12 3l8 3.5v11L12 21l-8-3.5v-11z"/>
+        <path class="ic-stroke" d="M4 6.5L12 10l8-3.5M12 10v11"/>
+      </symbol>
+      <symbol id="icon-camera" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-9z"/>
+        <path class="ic-stroke" d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.3-2h5l1.3 2h1.7A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-9z"/>
+        <circle class="ic-stroke" cx="12" cy="13" r="3.5"/>
+        <path class="ic-stroke" d="M19.5 3.5l1.5-1.5M21 6h1.5"/>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <rect class="ic-fill" x="4" y="4" width="16" height="16" rx="4"/>
+        <rect class="ic-stroke" x="4" y="4" width="16" height="16" rx="4"/>
+        <path class="ic-stroke" d="M12 8v8M8 12h8"/>
+      </symbol>
+      <symbol id="icon-pdf" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M6 3h8l5 5v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4.5A1.5 1.5 0 0 1 6.5 3z"/>
+        <path class="ic-stroke" d="M6 3h8l5 5v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4.5A1.5 1.5 0 0 1 6.5 3z"/>
+        <path class="ic-stroke" d="M14 3v5h5M8.5 13v4M11 13v4M13.5 13v4M16 13v4"/>
+      </symbol>
+      <symbol id="icon-history" viewBox="0 0 24 24">
+        <circle class="ic-fill" cx="12" cy="12" r="8.5"/>
+        <circle class="ic-stroke" cx="12" cy="12" r="8.5"/>
+        <path class="ic-stroke" d="M12 7.5V12l3 2"/>
+      </symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24">
+        <rect class="ic-fill" x="6.5" y="2.5" width="11" height="19" rx="2.5"/>
+        <rect class="ic-stroke" x="6.5" y="2.5" width="11" height="19" rx="2.5"/>
+        <path class="ic-stroke" d="M10.5 18h3M10 5.5h4"/>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle class="ic-fill" cx="10.5" cy="10.5" r="6.5"/>
+        <circle class="ic-stroke" cx="10.5" cy="10.5" r="6.5"/>
+        <path class="ic-stroke" d="M15.5 15.5L20.5 20.5"/>
+      </symbol>
+      <symbol id="icon-tag" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M3.5 7A2.5 2.5 0 0 1 6 4.5h12A2.5 2.5 0 0 1 20.5 7v10a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17V7z"/>
+        <path class="ic-stroke" d="M3.5 7A2.5 2.5 0 0 1 6 4.5h12A2.5 2.5 0 0 1 20.5 7v10a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 17V7z"/>
+        <path class="ic-stroke" d="M7.5 8.5v7M10.5 8.5v7M13.5 8.5v7M16.5 8.5v7"/>
+      </symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M4.5 19.5l1.2-4.6L16.2 4.4a1.8 1.8 0 0 1 2.5 0l.9.9a1.8 1.8 0 0 1 0 2.5L9.1 18.3l-4.6 1.2z"/>
+        <path class="ic-stroke" d="M4.5 19.5l1.2-4.6L16.2 4.4a1.8 1.8 0 0 1 2.5 0l.9.9a1.8 1.8 0 0 1 0 2.5L9.1 18.3l-4.6 1.2z"/>
+        <path class="ic-stroke" d="M14.2 6.4l3.4 3.4"/>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M6.5 7.5h11l-.9 12a1.8 1.8 0 0 1-1.8 1.7H9.2a1.8 1.8 0 0 1-1.8-1.7l-.9-12z"/>
+        <path class="ic-stroke" d="M4.5 7.5h15M9.5 4.2h5M6.5 7.5l.9 12a1.8 1.8 0 0 0 1.8 1.7h5.6a1.8 1.8 0 0 0 1.8-1.7l.9-12M10 11.5v5.5M14 11.5v5.5"/>
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 1 0 5.5 10c0 5.4 6.5 11 6.5 11z"/>
+        <path class="ic-stroke" d="M12 21s6.5-5.6 6.5-11A6.5 6.5 0 1 0 5.5 10c0 5.4 6.5 11 6.5 11z"/>
+        <circle class="ic-stroke" cx="12" cy="10" r="2.2"/>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <rect class="ic-fill" x="4" y="15.5" width="16" height="4.5" rx="2"/>
+        <path class="ic-stroke" d="M12 4v10M8.5 10.5L12 14l3.5-3.5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+      </symbol>
+      <symbol id="icon-eye" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/>
+        <path class="ic-stroke" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/>
+        <circle class="ic-stroke" cx="12" cy="12" r="2.6"/>
+      </symbol>
+      <symbol id="icon-save" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M5 4h11l3.5 3.5V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V5.5A1.5 1.5 0 0 1 5.5 4z"/>
+        <path class="ic-stroke" d="M5 4h11l3.5 3.5V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V5.5A1.5 1.5 0 0 1 5.5 4z"/>
+        <path class="ic-stroke" d="M8 4v5h7V4M8 20.5v-6h8v6"/>
+      </symbol>
+      <symbol id="icon-photo" viewBox="0 0 24 24">
+        <rect class="ic-fill" x="3.5" y="5" width="17" height="14" rx="2.5"/>
+        <rect class="ic-stroke" x="3.5" y="5" width="17" height="14" rx="2.5"/>
+        <circle class="ic-stroke" cx="9" cy="10" r="1.5"/>
+        <path class="ic-stroke" d="M4.5 17l4.5-4.5 3.5 3.5 2.5-2.5 4.5 3.5"/>
+      </symbol>
+      <symbol id="icon-switch" viewBox="0 0 24 24">
+        <circle class="ic-fill" cx="12" cy="12" r="8"/>
+        <path class="ic-stroke" d="M7.5 10a5 5 0 0 1 8.4-1.8L17.5 10M17.5 6.5V10H14M16.5 14a5 5 0 0 1-8.4 1.8L6.5 14M6.5 17.5V14H10"/>
+      </symbol>
+      <symbol id="icon-torch" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M13 2.5L5.5 13h5.5l-1 8.5L18.5 11H13V2.5z"/>
+        <path class="ic-stroke" d="M13 2.5L5.5 13h5.5l-1 8.5L18.5 11H13V2.5z"/>
+      </symbol>
+      <symbol id="icon-keyboard" viewBox="0 0 24 24">
+        <rect class="ic-fill" x="3" y="6" width="18" height="12" rx="2.5"/>
+        <rect class="ic-stroke" x="3" y="6" width="18" height="12" rx="2.5"/>
+        <path class="ic-stroke" d="M7 10h.5M10.5 10h.5M14 10h.5M17 10h.5M8 14h8"/>
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path class="ic-fill" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+        <path class="ic-stroke" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+        <path class="ic-stroke" d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/>
+      </symbol>
+      <symbol id="icon-notebook" viewBox="0 0 24 24">
+        <rect class="ic-fill" x="5.5" y="3.5" width="13.5" height="17" rx="2.2"/>
+        <rect class="ic-stroke" x="5.5" y="3.5" width="13.5" height="17" rx="2.2"/>
+        <path class="ic-stroke" d="M4 7.5h3M4 12h3M4 16.5h3M10 8.5h5.5M10 12.5h5.5"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Faixa superior Rosa Choque (compacta) -->
+  <div class="promo-bar">
+    <span>✦ ARTEMÍSIA • ALMOXARIFADO ✦</span>
+  </div>
+
+  <div id="httpsBanner" class="https-banner hidden" role="alert">
+    <div class="https-banner-inner">
+      <span>Para usar a <strong>câmera ao vivo</strong> pelo celular na rede local, acesse via <strong>HTTPS</strong>.</span>
+      <a id="httpsSwitchLink" href="#" class="btn btn-sm btn-light">Abrir em HTTPS</a>
+    </div>
+  </div>
+
+  <!-- Header Preto com Logo Oficial -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" data-go-tab="inventory" role="button" tabindex="0">
+        <img
+          src="/static/img/logo-artemisia.webp"
+          alt="Artemísia Papelaria Alternativa"
+          class="brand-logo-img"
+        />
+        <div class="brand-text">
+          <span class="brand-badge">Almoxarifado</span>
+          <p class="brand-sub">Cadernos • Agendas • Planners</p>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <button class="nav-btn active" data-tab="inventory">
+          <svg class="art-icon"><use href="#icon-notebook"></use></svg>
+          <span>Estoque</span>
+        </button>
+        <button class="nav-btn nav-btn-scan" data-tab="scanner">
+          <svg class="art-icon"><use href="#icon-camera"></use></svg>
+          <span>Ler Código</span>
+        </button>
+        <button class="nav-btn" data-tab="create">
+          <svg class="art-icon"><use href="#icon-plus"></use></svg>
+          <span>Novo Item</span>
+        </button>
+        <button class="nav-btn" data-tab="pdf">
+          <svg class="art-icon"><use href="#icon-pdf"></use></svg>
+          <span>Etiquetas PDF</span>
+        </button>
+        <button class="nav-btn" data-tab="history">
+          <svg class="art-icon"><use href="#icon-history"></use></svg>
+          <span>Histórico</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btnOpenConnect" class="btn btn-dark-outline btn-sm" title="Conectar celular pela rede Wi-Fi">
+          <svg class="art-icon art-icon-sm"><use href="#icon-phone"></use></svg>
+          <span>Rede / Celular</span>
+        </button>
+      </div>
+    </div>
+    <!-- Faixa decorativa listrada em rosa pastel (referência direta da imagem 2) -->
+    <div class="pink-stripe-bar" aria-hidden="true"></div>
+  </header>
+
+  <main class="main-container">
+    <!-- ABA: ESTOQUE -->
+    <section id="tab-inventory" class="tab-section active">
+      <div class="stats-grid">
+        <button class="stat-card" data-filter-status="all" type="button">
+          <div class="stat-head">
+            <span class="stat-label">Materiais Cadastrados</span>
+            <svg class="art-icon"><use href="#icon-notebook"></use></svg>
+          </div>
+          <strong class="stat-value" id="statTotalItems">0</strong>
+        </button>
+        <button class="stat-card" data-filter-status="all" type="button">
+          <div class="stat-head">
+            <span class="stat-label">Total em Estoque</span>
+            <svg class="art-icon"><use href="#icon-box"></use></svg>
+          </div>
+          <strong class="stat-value" id="statTotalUnits">0</strong>
+        </button>
+        <button class="stat-card stat-warn" data-filter-status="low" type="button">
+          <div class="stat-head">
+            <span class="stat-label">Estoque Baixo</span>
+            <svg class="art-icon"><use href="#icon-sparkles"></use></svg>
+          </div>
+          <strong class="stat-value" id="statLowStock">0</strong>
+        </button>
+        <button class="stat-card stat-danger" data-filter-status="zero" type="button">
+          <div class="stat-head">
+            <span class="stat-label">Sem Estoque</span>
+            <svg class="art-icon"><use href="#icon-tag"></use></svg>
+          </div>
+          <strong class="stat-value" id="statZeroStock">0</strong>
+        </button>
+      </div>
+
+      <div class="toolbar card">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg class="art-icon art-icon-sm"><use href="#icon-search"></use></svg>
+          </span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar papel A4/A5, gramatura (180g), tinta, cola, código..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="toolbar-filters">
+          <select id="filterCategory" aria-label="Filtrar por categoria">
+            <option value="">Todas as categorias</option>
+          </select>
+          <select id="filterStatus" aria-label="Filtrar por situação">
+            <option value="all">Todas as situações</option>
+            <option value="low">Estoque baixo / zerado</option>
+            <option value="zero">Somente zerados</option>
+            <option value="ok">Estoque normal</option>
+          </select>
+          <select id="sortOrder" aria-label="Ordenar por">
+            <option value="name">Ordenar: Nome (A-Z)</option>
+            <option value="recent">Mais recentes</option>
+            <option value="qty_asc">Menor estoque</option>
+            <option value="qty_desc">Maior estoque</option>
+          </select>
+        </div>
+        <div class="toolbar-cta">
+          <button class="btn btn-primary" data-go-tab="create">
+            <svg class="art-icon art-icon-sm art-icon-light"><use href="#icon-plus"></use></svg>
+            <span>Novo Item</span>
+          </button>
+          <a id="quickDownloadAllPdf" href="/api/pdf/barcodes" class="btn btn-secondary">
+            <svg class="art-icon art-icon-sm"><use href="#icon-pdf"></use></svg>
+            <span>PDF Códigos</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="inventoryEmpty" class="empty-state card hidden">
+        <div class="empty-icon">
+          <svg class="art-icon art-icon-xl"><use href="#icon-notebook"></use></svg>
+        </div>
+        <h3>Nenhum material encontrado</h3>
+        <p id="inventoryEmptyText">Cadastre os papéis, tintas, colas e insumos da papelaria para gerar os códigos de barras únicos.</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" data-go-tab="create">+ Cadastrar Material</button>
+          <button id="btnSeedCatalog" class="btn btn-outline" type="button">
+            <svg class="art-icon art-icon-sm"><use href="#icon-sparkles"></use></svg>
+            <span>Carregar Insumos da Papelaria</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabela Desktop -->
+      <div id="inventoryTableWrap" class="table-wrap card hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Material / Insumo</th>
+              <th>Código de Barras</th>
+              <th>Local / Categoria</th>
+              <th class="num">Quantidade</th>
+              <th class="actions-col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Cards Mobile -->
+      <div id="inventoryCards" class="mobile-cards hidden"></div>
+    </section>
+
+    <!-- ABA: LEITOR DE CÂMERA -->
+    <section id="tab-scanner" class="tab-section">
+      <div class="scanner-layout">
+        <div class="card scanner-card">
+          <div class="card-header">
+            <div class="title-with-icon">
+              <svg class="art-icon art-icon-lg"><use href="#icon-camera"></use></svg>
+              <div>
+                <h2>Leitor de Código de Barras</h2>
+                <p class="muted">Aponte a câmera do celular para a etiqueta na prateleira ou no pacote de papel para dar entrada ou retirada.</p>
+              </div>
+            </div>
+            <span id="scannerStatusBadge" class="badge badge-neutral">Parado</span>
+          </div>
+
+          <div class="camera-stage">
+            <div id="qr-reader"></div>
+            <div id="cameraPlaceholder" class="camera-placeholder">
+              <svg class="art-icon art-icon-xl"><use href="#icon-camera"></use></svg>
+              <p>Toque em <strong>Abrir Câmera</strong> para iniciar a leitura.</p>
+            </div>
+          </div>
+
+          <div class="scanner-controls">
+            <button id="btnStartCamera" class="btn btn-primary btn-lg" type="button">
+              <svg class="art-icon art-icon-sm art-icon-light"><use href="#icon-camera"></use></svg>
+              <span>Abrir Câmera</span>
+            </button>
+            <button id="btnStopCamera" class="btn btn-outline hidden" type="button">
+              Parar Câmera
+            </button>
+            <button id="btnSwitchCamera" class="btn btn-outline hidden" type="button">
+              <svg class="art-icon art-icon-sm"><use href="#icon-switch"></use></svg>
+              <span>Trocar</span>
+            </button>
+            <button id="btnToggleTorch" class="btn btn-outline hidden" type="button">
+              <svg class="art-icon art-icon-sm"><use href="#icon-torch"></use></svg>
+              <span>Lanterna</span>
+            </button>
+            <label class="btn btn-secondary file-scan-label" for="photoScanInput">
+              <svg class="art-icon art-icon-sm"><use href="#icon-photo"></use></svg>
+              <span>Ler por Foto</span>
+            </label>
+            <input
+              id="photoScanInput"
+              type="file"
+              accept="image/*"
+              capture="environment"
+              class="sr-only"
+            />
+          </div>
+
+          <div id="scannerError" class="alert alert-danger hidden"></div>
+        </div>
+
+        <div class="card manual-scan-card">
+          <div class="title-with-icon small-gap">
+            <svg class="art-icon"><use href="#icon-keyboard"></use></svg>
+            <h3>Busca Rápida ou Leitor USB</h3>
+          </div>
+          <p class="muted small">Digite o código da etiqueta ou leia com um leitor USB no computador:</p>
+          <form id="manualBarcodeForm" class="manual-barcode-form">
+            <input
+              type="text"
+              id="manualBarcodeInput"
+              placeholder="Ex: ALM000001"
+              autocomplete="off"
+              autocapitalize="characters"
+            />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+          </form>
+
+          <div class="operator-box">
+            <label for="globalOperatorInput">Seu nome / Operador (salvo neste aparelho)</label>
+            <input
+              type="text"
+              id="globalOperatorInput"
+              placeholder="Ex: Equipe Produção, Impressão, Acabamento..."
+              maxlength="80"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA: NOVO ITEM / CADASTRO -->
+    <section id="tab-create" class="tab-section">
+      <div class="card form-card">
+        <div class="card-header">
+          <div class="title-with-icon">
+            <svg class="art-icon art-icon-lg"><use href="#icon-plus"></use></svg>
+            <div>
+              <h2 id="formTitle">Cadastrar Novo Material</h2>
+              <p class="muted" id="formSubtitle">Um código de barras único será gerado automaticamente se você deixar o campo em branco.</p>
+            </div>
+          </div>
+          <button id="btnCancelEdit" type="button" class="btn btn-outline btn-sm hidden">Cancelar edição</button>
+        </div>
+
+        <form id="itemForm" class="item-form">
+          <input type="hidden" id="itemIdField" value="" />
+
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="fieldName">Nome do Material *</label>
+              <input type="text" id="fieldName" required maxlength="160" placeholder="Ex: Pacote Folhas A4 180g/m²" />
+              <div class="quick-tag-row" aria-label="Atalhos de formato e gramatura">
+                <span class="quick-tag-label">Atalhos:</span>
+                <button type="button" class="tag-chip" data-append-name="A4">A4</button>
+                <button type="button" class="tag-chip" data-append-name="A5">A5</button>
+                <button type="button" class="tag-chip" data-append-name="80g/m²">80g</button>
+                <button type="button" class="tag-chip" data-append-name="100g/m²">100g</button>
+                <button type="button" class="tag-chip" data-append-name="120g/m²">120g</button>
+                <button type="button" class="tag-chip" data-append-name="140g/m²">140g</button>
+                <button type="button" class="tag-chip" data-append-name="160g/m²">160g</button>
+                <button type="button" class="tag-chip" data-append-name="180g/m²">180g</button>
+                <button type="button" class="tag-chip" data-append-name="200g/m²">200g</button>
+                <button type="button" class="tag-chip" data-append-name="220g/m²">220g</button>
+                <button type="button" class="tag-chip" data-append-name="240g/m²">240g</button>
+                <button type="button" class="tag-chip" data-append-name="Canon">Canon</button>
+                <button type="button" class="tag-chip" data-append-name="HP">HP</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fieldBarcode">Código de Barras (opcional)</label>
+              <div class="input-with-btn">
+                <input
+                  type="text"
+                  id="fieldBarcode"
+                  maxlength="64"
+                  placeholder="Automático (ex: ALM000035)"
+                  autocomplete="off"
+                />
+                <button type="button" id="btnAutoBarcodeClear" class="btn btn-outline btn-sm" title="Gerar automaticamente">Auto</button>
+              </div>
+              <small class="field-hint">Deixe vazio para gerar automaticamente um código único.</small>
+            </div>
+
+            <div class="field">
+              <label for="fieldCategory">Categoria</label>
+              <input type="text" id="fieldCategory" list="categorySuggestions" maxlength="80" placeholder="Ex: Papéis A4, Colas e Fitas..." />
+              <datalist id="categorySuggestions">
+                <option value="Papéis A4"></option>
+                <option value="Papéis A5"></option>
+                <option value="Papel Fotográfico"></option>
+                <option value="Papel Fotográfico Adesivo"></option>
+                <option value="Colas e Fitas"></option>
+                <option value="Tintas Canon"></option>
+                <option value="Tintas HP"></option>
+                <option value="Papelão e Capas"></option>
+                <option value="Encadernação"></option>
+                <option value="Laminação e Acabamento"></option>
+                <option value="Embalagens"></option>
+                <option value="Geral"></option>
+              </datalist>
+            </div>
+
+            <div class="field">
+              <label for="fieldLocation">Localização no Almoxarifado</label>
+              <input type="text" id="fieldLocation" maxlength="80" placeholder="Ex: Prateleira A4 - 180g / Bancada Acabamento" />
+            </div>
+
+            <div class="field">
+              <label for="fieldUnit">Unidade</label>
+              <select id="fieldUnit">
+                <option value="pct">pct (Pacote)</option>
+                <option value="resma">resma (Resma)</option>
+                <option value="un">un (Unidade)</option>
+                <option value="fl">fl (Folha)</option>
+                <option value="fr">fr (Frasco)</option>
+                <option value="rl">rl (Rolo)</option>
+                <option value="cx">cx (Caixa)</option>
+                <option value="ml">ml (Mililitro)</option>
+                <option value="L">L (Litro)</option>
+                <option value="m">m (Metro)</option>
+                <option value="kit">kit (Kit)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fieldQuantity">Quantidade em Estoque *</label>
+              <input type="number" id="fieldQuantity" min="0" step="1" value="0" required />
+            </div>
+
+            <div class="field">
+              <label for="fieldMinQuantity">Estoque Mínimo (Alerta)</label>
+              <input type="number" id="fieldMinQuantity" min="0" step="1" value="3" />
+            </div>
+
+            <div class="field span-2">
+              <label for="fieldDescription">Descrição / Observações</label>
+              <textarea id="fieldDescription" rows="3" maxlength="500" placeholder="Ex: Uso em miolo de planners e agendas, marca/fornecedor, acabamento glossy/matte..."></textarea>
+            </div>
+
+            <div class="field span-2">
+              <label for="fieldPhoto">Foto do Material (opcional)</label>
+              <div class="photo-upload-box">
+                <div id="photoPreviewWrap" class="photo-preview-wrap hidden">
+                  <img id="photoPreviewImg" src="" alt="Prévia da foto do material" />
+                </div>
+                <div class="photo-upload-actions">
+                  <label for="fieldPhoto" class="btn btn-outline btn-sm">
+                    <svg class="art-icon art-icon-sm"><use href="#icon-photo"></use></svg>
+                    <span id="photoUploadBtnText">Escolher ou Tirar Foto</span>
+                  </label>
+                  <input type="file" id="fieldPhoto" accept="image/*" class="sr-only" />
+                  <button type="button" id="btnRemovePhoto" class="btn btn-outline btn-sm hidden">
+                    <svg class="art-icon art-icon-sm"><use href="#icon-trash"></use></svg>
+                    <span>Remover Foto</span>
+                  </button>
+                  <span class="field-hint" id="photoUploadHint">Opcional — ajuda a identificar rapidamente o papel, tinta ou embalagem.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btnSubmitItem" class="btn btn-primary btn-lg">
+              <svg class="art-icon art-icon-sm art-icon-light"><use href="#icon-save"></use></svg>
+              <span>Cadastrar Material e Gerar Código</span>
+            </button>
+            <button type="reset" id="btnResetForm" class="btn btn-outline">Limpar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ABA: ETIQUETAS PDF -->
+    <section id="tab-pdf" class="tab-section">
+      <div class="card pdf-hero">
+        <div class="pdf-hero-content">
+          <div class="title-with-icon">
+            <svg class="art-icon art-icon-lg"><use href="#icon-pdf"></use></svg>
+            <div>
+              <h2>Baixar PDF com Todos os Códigos de Barras</h2>
+              <p class="muted">
+                Gere um PDF A4 com etiquetas vetoriais da <strong>Artemísia</strong> para colar nas prateleiras de papéis, tintas, colas e insumos.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="pdf-hero-actions">
+          <button id="btnDownloadAllPdf" class="btn btn-primary btn-lg" type="button">
+            <svg class="art-icon art-icon-sm art-icon-light"><use href="#icon-download"></use></svg>
+            <span>Baixar PDF (Todos)</span>
+          </button>
+          <button id="btnPreviewPdf" class="btn btn-secondary btn-lg" type="button">
+            <svg class="art-icon art-icon-sm"><use href="#icon-eye"></use></svg>
+            <span>Visualizar PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card pdf-options-card">
+        <h3>Opções das Etiquetas</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pdfLayout">Tamanho da Etiqueta (Folha A4)</label>
+            <select id="pdfLayout">
+              <option value="standard" selected>Padrão — 3×7 (21 etiquetas/página)</option>
+              <option value="large">Grande — 2×5 (10 etiquetas/página — leitura fácil de longe)</option>
+              <option value="compact">Compacta — 3×9 (27 etiquetas/página — gavetas pequenas)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pdfCategory">Filtrar por Categoria</label>
+            <select id="pdfCategory">
+              <option value="">Todas as categorias</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pdfCopies">Cópias de cada etiqueta</label>
+            <input type="number" id="pdfCopies" min="1" max="20" value="1" />
+          </div>
+        </div>
+
+        <div class="pdf-selection-header">
+          <div>
+            <h4>Seleção Personalizada (opcional)</h4>
+            <p class="muted small">Se nenhum material estiver marcado, o PDF incluirá <strong>todos os itens</strong> da categoria escolhida.</p>
+          </div>
+          <div class="pdf-selection-btns">
+            <button id="btnPdfSelectAll" type="button" class="btn btn-outline btn-sm">Marcar todos</button>
+            <button id="btnPdfClearSelection" type="button" class="btn btn-outline btn-sm">Limpar seleção</button>
+            <button id="btnDownloadSelectedPdf" type="button" class="btn btn-secondary btn-sm">
+              <svg class="art-icon art-icon-sm"><use href="#icon-download"></use></svg>
+              <span>Baixar PDF Personalizado</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="pdfItemsList" class="pdf-items-list"></div>
+      </div>
+    </section>
+
+    <!-- ABA: HISTÓRICO -->
+    <section id="tab-history" class="tab-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="title-with-icon">
+            <svg class="art-icon art-icon-lg"><use href="#icon-history"></use></svg>
+            <div>
+              <h2>Histórico de Movimentações</h2>
+              <p class="muted">Registro automático de entradas, retiradas, cadastros e ajustes da papelaria.</p>
+            </div>
+          </div>
+          <div class="history-filters">
+            <select id="historyTypeFilter" aria-label="Filtrar tipo de movimentação">
+              <option value="">Todos os tipos</option>
+              <option value="entrada">Entradas (+)</option>
+              <option value="saida">Retiradas (-)</option>
+              <option value="cadastro">Cadastros</option>
+              <option value="ajuste">Ajustes</option>
+            </select>
+            <button id="btnRefreshHistory" type="button" class="btn btn-outline btn-sm">Atualizar</button>
+          </div>
+        </div>
+
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NAVEGAÇÃO INFERIOR MOBILE -->
+  <nav class="mobile-bottom-nav" aria-label="Navegação mobile">
+    <button class="mnav-btn active" data-tab="inventory">
+      <svg class="art-icon"><use href="#icon-notebook"></use></svg>
+      <span>Estoque</span>
+    </button>
+    <button class="mnav-btn" data-tab="create">
+      <svg class="art-icon"><use href="#icon-plus"></use></svg>
+      <span>Novo</span>
+    </button>
+    <button class="mnav-btn mnav-scan" data-tab="scanner">
+      <svg class="art-icon art-icon-light"><use href="#icon-camera"></use></svg>
+      <span>Ler</span>
+    </button>
+    <button class="mnav-btn" data-tab="pdf">
+      <svg class="art-icon"><use href="#icon-pdf"></use></svg>
+      <span>PDF</span>
+    </button>
+    <button class="mnav-btn" data-tab="history">
+      <svg class="art-icon"><use href="#icon-history"></use></svg>
+      <span>Histórico</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: MOVIMENTAR ESTOQUE -->
+  <div id="moveModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="moveModalTitle">
+    <div class="modal-backdrop" data-close-modal="moveModal"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="move-header-info">
+          <img id="moveItemPhoto" src="" alt="" class="item-thumb item-thumb-lg hidden" />
+          <div>
+            <span class="code-pill" id="moveItemBarcode">ALM000001</span>
+            <h3 id="moveModalTitle">Nome do Material</h3>
+            <p class="muted small" id="moveItemMeta"></p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="moveModal" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="stock-hero">
+          <span class="stock-hero-label">Estoque Atual</span>
+          <div class="stock-hero-value">
+            <strong id="moveCurrentQty">0</strong>
+            <span id="moveItemUnit">pct</span>
+          </div>
+        </div>
+
+        <div class="action-segmented" role="tablist">
+          <button type="button" id="btnActionRemove" class="seg-btn seg-remove active" data-move-action="remove">
+            − Diminuir (Retirada)
+          </button>
+          <button type="button" id="btnActionAdd" class="seg-btn seg-add" data-move-action="add">
+            + Aumentar (Entrada)
+          </button>
+        </div>
+
+        <div class="qty-stepper-wrap">
+          <label for="moveAmountInput">Quantidade</label>
+          <div class="qty-stepper">
+            <button type="button" class="stepper-btn" data-step="-1">−</button>
+            <input type="number" id="moveAmountInput" min="1" step="1" value="1" inputmode="numeric" />
+            <button type="button" class="stepper-btn" data-step="1">+</button>
+          </div>
+          <div class="quick-chips">
+            <button type="button" class="chip" data-set-amount="1">1</button>
+            <button type="button" class="chip" data-set-amount="2">2</button>
+            <button type="button" class="chip" data-set-amount="5">5</button>
+            <button type="button" class="chip" data-set-amount="10">10</button>
+            <button type="button" class="chip" data-set-amount="25">25</button>
+          </div>
+        </div>
+
+        <div id="movePreviewBar" class="move-preview">
+          Novo estoque previsto: <strong id="movePreviewValue">0 pct</strong>
+        </div>
+
+        <div class="form-grid compact-grid">
+          <div class="field">
+            <label for="moveOperatorInput">Responsável (opcional)</label>
+            <input type="text" id="moveOperatorInput" placeholder="Quem retirou / repôs" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="moveNoteInput">Observação (opcional)</label>
+            <input type="text" id="moveNoteInput" placeholder="Ex: Lote agendas, pedido cliente, compra..." maxlength="200" />
+          </div>
+        </div>
+
+        <div id="moveError" class="alert alert-danger hidden"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="moveModal">Cancelar</button>
+        <button type="button" id="btnConfirmMove" class="btn btn-primary btn-lg">
+          Confirmar Retirada
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VISUALIZAR CÓDIGO DE BARRAS INDIVIDUAL -->
+  <div id="barcodeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="barcodeModalTitle">
+    <div class="modal-backdrop" data-close-modal="barcodeModal"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="barcodeModalTitle">Etiqueta do Material</h3>
+          <p class="muted small" id="barcodeModalMeta"></p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="barcodeModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body text-center">
+        <div class="barcode-preview-box">
+          <img id="barcodeModalImg" src="" alt="Código de barras" />
+        </div>
+        <p class="code-large" id="barcodeModalCode"></p>
+      </div>
+      <div class="modal-footer modal-footer-wrap">
+        <a id="btnDownloadBarcodePng" href="#" download class="btn btn-outline">
+          <svg class="art-icon art-icon-sm"><use href="#icon-download"></use></svg>
+          <span>Imagem PNG</span>
+        </a>
+        <a id="btnDownloadSinglePdf" href="#" class="btn btn-primary">
+          <svg class="art-icon art-icon-sm art-icon-light"><use href="#icon-pdf"></use></svg>
+          <span>PDF desta Etiqueta</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CÓDIGO NÃO ENCONTRADO -->
+  <div id="notFoundModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="notFoundModal"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3>Código não cadastrado</h3>
+        <button type="button" class="icon-btn" data-close-modal="notFoundModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>O código lido não está cadastrado no almoxarifado:</p>
+        <p class="code-large text-center" id="notFoundCodeText"></p>
+        <p class="muted small">Deseja cadastrar um novo material usando este código de barras?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btnNotFoundRescan" class="btn btn-outline">Ler Outro</button>
+        <button type="button" id="btnNotFoundCreate" class="btn btn-primary">+ Cadastrar Material</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONECTAR CELULAR NA REDE -->
+  <div id="connectModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="connectModal"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div class="title-with-icon small-gap">
+          <svg class="art-icon"><use href="#icon-phone"></use></svg>
+          <h3>Acessar pelo Celular na Rede</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="connectModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="muted small">Conecte o celular no <strong>mesmo Wi-Fi</strong> deste computador e aponte a câmera para o QR Code:</p>
+        <div class="qr-box">
+          <img id="connectQrImg" src="" alt="QR Code de acesso na rede" />
+        </div>
+        <div id="connectUrlsList" class="connect-urls"></div>
+
+        <div class="autostart-box text-left">
+          <div class="autostart-row">
+            <div>
+              <strong>Iniciar ao ligar o computador</strong>
+              <p class="muted small" id="autostartDesc">Roda o servidor automaticamente em segundo plano no Windows.</p>
+            </div>
+            <label class="switch" title="Ativar/desativar início automático">
+              <input type="checkbox" id="autostartToggle" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="alert alert-pink text-left small">
+          <strong>Sobre o link almoxarifadoartemisia.com:</strong> execute <code>configurar_dominio_local.bat</code> para ativá-lo neste computador. Nos celulares do Wi-Fi, use o QR Code/IP acima (ou aponte o domínio para este IP no DNS do roteador).
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="connectModal">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AMPLIAR FOTO DO ITEM -->
+  <div id="photoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="modal-backdrop" data-close-modal="photoModal"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="photoModalTitle">Foto do Material</h3>
+        <button type="button" class="icon-btn" data-close-modal="photoModal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="photoModalImg" src="" alt="Foto do material" class="photo-modal-full" />
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/vendor/html5-qrcode.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
